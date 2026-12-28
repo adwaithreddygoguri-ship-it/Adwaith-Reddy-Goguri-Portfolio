@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight, CheckCircle2, Github } from "lucide-react";
 import { BUSINESS_BUDDY_PROJECT } from "@/data/portfolio";
 import { Reveal } from "@/components/ui/Reveal";
+import { ScreenshotGallery } from "@/components/ui/ScreenshotGallery";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 type View = "overview" | "features" | "truthguard" | "stack";
@@ -20,7 +21,7 @@ export function BusinessBuddySection() {
   const [view, setView] = useState<View>("overview");
 
   return (
-    <section id="businessbuddy" aria-label="BusinessBuddy project" className="border-b border-border-subtle/80 py-20 md:py-24">
+    <section id="businessbuddy" aria-label="BusinessBuddy project" className="scroll-mt-20 border-b border-border-subtle/80 py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -37,6 +38,12 @@ export function BusinessBuddySection() {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <div className="mb-12">
+            <ScreenshotGallery screenshots={project.screenshots} projectName={project.name} />
           </div>
         </Reveal>
 
@@ -112,3 +119,4 @@ export function BusinessBuddySection() {
     </section>
   );
 }
+

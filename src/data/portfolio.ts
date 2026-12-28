@@ -240,8 +240,54 @@ export const BUSINESS_BUDDY_PROJECT = {
     { label: "Missing", description: "Essential information not supplied and not fabricated." },
   ],
   techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Google Gemini API", "jsPDF", "Browser localStorage"],
+  screenshots: [
+    {
+      "src": "/images/businessbuddy/01_dashboard.jpg",
+      "title": "Dashboard",
+      "alt": "BusinessBuddy dashboard with illustrative demo proposal summaries",
+      "caption": "Dashboard and recent proposals using illustrative demo values, not real business metrics."
+    },
+    {
+      "src": "/images/businessbuddy/02_guided_intake.jpg",
+      "title": "Guided Intake",
+      "alt": "Five-step proposal wizard filled with sample business information",
+      "caption": "A guided intake collects business, customer, goals, financial and market information."
+    },
+    {
+      "src": "/images/businessbuddy/03_proposal_workspace.jpg",
+      "title": "Proposal Workspace",
+      "alt": "Three-column demo proposal workspace with review and PDF export controls",
+      "caption": "Review the five proposal sections, inspect readiness, and access PDF export."
+    },
+    {
+      "src": "/images/businessbuddy/04_truthguard_audit.jpg",
+      "title": "TruthGuard Audit",
+      "alt": "TruthGuard audit panel showing provenance categories",
+      "caption": "The audit panel separates owner-provided information, source-labelled claims, assumptions, projections and missing information."
+    },
+    {
+      "src": "/images/businessbuddy/05_financial_visualizations.jpg",
+      "title": "Financial Visualizations",
+      "alt": "Budget section with demonstration charts and audit distribution",
+      "caption": "Charts visualize supplied or explicitly labelled demonstration data and mark missing information."
+    },
+    {
+      "src": "/images/businessbuddy/06_section_editing.jpg",
+      "title": "Section Editing",
+      "alt": "Budget section open in the inline editor",
+      "caption": "Edit individual sections and review their information before approval."
+    },
+    {
+      "src": "/images/businessbuddy/07_owner_approval.jpg",
+      "title": "Owner Approval",
+      "alt": "Budget section approved with updated readiness checklist",
+      "caption": "The demo checklist updates after one section receives explicit owner approval."
+    }
+  ],
   limitations: "TruthGuard uses structured prompts, deterministic checks, and owner review. It reduces unsupported claims but does not guarantee zero hallucinations or independently fact-check external sources. The current project has no database or authentication.",
 };
+
+export const FEATURED_PROJECTS = [FEATURED_PROJECT, BUSINESS_BUDDY_PROJECT];
 
 export const JOURNEY_GOALS: JourneyGoal[] = [
   {
@@ -309,3 +355,4 @@ export const NAV_LINKS = [
   { label: "Journey", href: "#journey" },
   { label: "Contact", href: "#contact" },
 ];
+

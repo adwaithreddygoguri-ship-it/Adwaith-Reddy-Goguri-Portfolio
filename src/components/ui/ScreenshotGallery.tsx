@@ -7,9 +7,10 @@ import type { ProjectScreenshot } from "@/types/portfolio";
 
 interface ScreenshotGalleryProps {
   screenshots: ProjectScreenshot[];
+  projectName?: string;
 }
 
-export function ScreenshotGallery({ screenshots }: ScreenshotGalleryProps) {
+export function ScreenshotGallery({ screenshots, projectName = "CoverWise" }: ScreenshotGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -106,8 +107,8 @@ export function ScreenshotGallery({ screenshots }: ScreenshotGalleryProps) {
       {/* Selector strip */}
       <div
         role="tablist"
-        aria-label="CoverWise screenshots"
-        className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"
+        aria-label={`${projectName} screenshots`}
+        className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4"
       >
         {screenshots.map((shot, idx) => {
           const isActive = idx === activeIndex;
@@ -197,3 +198,4 @@ export function ScreenshotGallery({ screenshots }: ScreenshotGalleryProps) {
     </div>
   );
 }
+

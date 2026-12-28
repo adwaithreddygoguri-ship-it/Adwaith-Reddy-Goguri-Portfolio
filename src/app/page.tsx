@@ -17,8 +17,10 @@ export default function HomePage() {
         <HeroSection />
         <AboutEducationSection />
         <SkillsSection />
-        <FeaturedProjectSection />
-        <BusinessBuddySection />
+        <div id="project" className="scroll-mt-16">
+          <FeaturedProjectSection />
+          <BusinessBuddySection />
+        </div>
         <JourneyAheadSection />
         <BeyondScreenSection />
         <ContactSection />
@@ -27,3 +29,4 @@ export default function HomePage() {
     </div>
   );
 }
+
