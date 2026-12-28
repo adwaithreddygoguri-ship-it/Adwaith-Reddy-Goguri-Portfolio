@@ -216,6 +216,33 @@ export const FEATURED_PROJECT: FeaturedProject = {
   ],
 };
 
+
+export const BUSINESS_BUDDY_PROJECT = {
+  name: "BusinessBuddy",
+  tagline: "An AI-assisted business proposal generator designed for Micro, Small and Medium Enterprises (MSMEs).",
+  repoUrl: "https://github.com/adwaithreddygoguri-ship-it/BusinessBuddy",
+  introduction: "BusinessBuddy turns owner-provided business information into a structured, reviewable proposal while keeping assumptions, projections, and missing information visible.",
+  problemStatement: "MSME owners may struggle to organize business information into formal proposals. Unrestricted AI generation can also introduce unsupported market statistics, revenue figures, or other claims.",
+  solution: "A guided five-step intake, server-side AI generation with deterministic fallback, and a human review workflow give owners more control over what enters their proposal.",
+  implementedFeatures: [
+    { title: "Guided proposal creation", description: "A five-step wizard collects business identity, products and customers, goals, financial information, and market information." },
+    { title: "AI-assisted generation", description: "Generates five proposal sections using Gemini when configured, with a controlled fallback when generation is unavailable or invalid." },
+    { title: "TruthGuard", description: "Classifies information by provenance and flags missing data or forward-looking projections for review." },
+    { title: "Owner review and editing", description: "Owners can edit, regenerate, approve, or restore individual sections without replacing the entire proposal." },
+    { title: "PDF export", description: "Exports a multi-page proposal with an audit summary and supports browser printing." },
+    { title: "Local persistence", description: "Stores active proposals, section history, and theme preferences in browser localStorage." },
+  ],
+  truthGuard: [
+    { label: "Owner verified", description: "Information supplied by the business owner." },
+    { label: "Source verified", description: "Information associated with an identifiable source." },
+    { label: "Assumption", description: "An explicitly identified planning assumption." },
+    { label: "Projection", description: "A forward-looking estimate, target, or forecast." },
+    { label: "Missing", description: "Essential information not supplied and not fabricated." },
+  ],
+  techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Google Gemini API", "jsPDF", "Browser localStorage"],
+  limitations: "TruthGuard uses structured prompts, deterministic checks, and owner review. It reduces unsupported claims but does not guarantee zero hallucinations or independently fact-check external sources. The current project has no database or authentication.",
+};
+
 export const JOURNEY_GOALS: JourneyGoal[] = [
   {
     index: "01",
@@ -278,7 +305,7 @@ export const HOBBIES: HobbyItem[] = [
 export const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
-  { label: "CoverWise", href: "#project" },
+  { label: "Projects", href: "#project" },
   { label: "Journey", href: "#journey" },
   { label: "Contact", href: "#contact" },
 ];
