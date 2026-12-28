@@ -21,8 +21,8 @@ export function FeaturedProjectSection() {
 
   return (
     <section
-      id="project"
-      className="border-b border-border-subtle/80 py-20 md:py-24"
+      id="coverwise"
+      className="scroll-mt-20 border-b border-border-subtle/80 py-20 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         {/* Header row with GitHub CTA */}
@@ -30,7 +30,7 @@ export function FeaturedProjectSection() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
               index="03"
-              label="Featured Project"
+              label="Featured Projects / 01"
               title={project.name}
               description={project.tagline}
             />
@@ -203,3 +203,4 @@ export function FeaturedProjectSection() {
     </section>
   );
 }
+

@@ -3,10 +3,12 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { FEATURED_PROJECT, PERSONAL_INFO } from "@/data/portfolio";
+import { FEATURED_PROJECTS, PERSONAL_INFO } from "@/data/portfolio";
 
 export function HeroSection() {
-  const previews = FEATURED_PROJECT.screenshots;
+  const [projectIdx, setProjectIdx] = useState(0);
+  const currentProject = FEATURED_PROJECTS[projectIdx];
+  const previews = currentProject.screenshots;
   const [previewIdx, setPreviewIdx] = useState(0);
   const activePreview = previews[previewIdx];
 
@@ -63,10 +65,10 @@ export function HeroSection() {
               </div>
               <div className="col-span-2 sm:col-span-1">
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
-                  Featured Project
+                  Featured Projects
                 </dt>
                 <dd className="mt-1 text-sm font-medium text-accent">
-                  CoverWise
+                  CoverWise + BusinessBuddy
                 </dd>
               </div>
             </dl>
@@ -77,7 +79,7 @@ export function HeroSection() {
                 href="#project"
                 className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-bg-primary transition-colors duration-150 hover:bg-accent-hover"
               >
-                <span>Explore CoverWise</span>
+                <span>Explore Projects</span>
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
@@ -100,7 +102,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right column: Interactive CoverWise Live Preview */}
+          {/* Right column: Interactive project screenshot preview */}
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-lg border border-border-subtle bg-bg-surface">
               <div className="flex items-center justify-between border-b border-border-subtle px-4 py-2.5">
@@ -110,14 +112,14 @@ export function HeroSection() {
                   </span>
                   <span className="text-xs text-text-muted">·</span>
                   <span className="text-xs font-medium text-text-primary">
-                    CoverWise
+                    {currentProject.name}
                   </span>
                 </div>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={handlePrev}
-                    aria-label="Previous CoverWise preview"
+                    aria-label={`Previous ${currentProject.name} preview`}
                     className="inline-flex h-7 w-7 items-center justify-center rounded border border-border-subtle bg-bg-primary text-text-secondary transition-colors hover:border-border-hover hover:text-text-primary"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
@@ -125,7 +127,7 @@ export function HeroSection() {
                   <button
                     type="button"
                     onClick={handleNext}
-                    aria-label="Next CoverWise preview"
+                    aria-label={`Next ${currentProject.name} preview`}
                     className="inline-flex h-7 w-7 items-center justify-center rounded border border-border-subtle bg-bg-primary text-text-secondary transition-colors hover:border-border-hover hover:text-text-primary"
                   >
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -133,6 +135,13 @@ export function HeroSection() {
                 </div>
               </div>
 
+              <div className="flex flex-wrap gap-2 border-b border-border-subtle px-4 py-2">
+                {FEATURED_PROJECTS.map((project, idx) => (
+                  <button key={project.name} type="button" aria-pressed={projectIdx === idx} onClick={() => { setProjectIdx(idx); setPreviewIdx(0); }} className={`rounded border px-2.5 py-1 text-xs font-medium transition-colors ${projectIdx === idx ? "border-accent/50 bg-accent-muted text-accent" : "border-border-subtle text-text-secondary hover:text-text-primary"}`}>
+                    {project.name}
+                  </button>
+                ))}
+              </div>
               <div className="relative aspect-[16/10] w-full bg-bg-primary">
                 <Image
                   src={activePreview.src}
@@ -153,7 +162,7 @@ export function HeroSection() {
                     {activePreview.title}
                   </p>
                   <a
-                    href="#project"
+                    href={currentProject.name === "CoverWise" ? "#coverwise" : "#businessbuddy"}
                     className="shrink-0 font-mono text-[11px] text-accent transition-colors hover:text-accent-hover"
                   >
                     Case study &darr;
@@ -162,7 +171,7 @@ export function HeroSection() {
                 <div
                   className="mt-2.5 flex items-center gap-1.5"
                   role="tablist"
-                  aria-label="Quick CoverWise screen switcher"
+                  aria-label={`Quick ${currentProject.name} screen switcher`}
                 >
                   {previews.map((shot, idx) => (
                     <button
@@ -188,3 +197,4 @@ export function HeroSection() {
     </section>
   );
 }
+

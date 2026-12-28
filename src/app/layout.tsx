@@ -18,12 +18,13 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: `${PERSONAL_INFO.name} — AI & ML Engineering Student`,
   description:
-    "Personal portfolio of Adwaith Reddy Goguri, a second-year B.Tech Artificial Intelligence and Machine Learning student at Anurag University. Featuring CoverWise, programming skills in Python and C, and AI-assisted development.",
+    "Personal portfolio of Adwaith Reddy Goguri, a second-year B.Tech Artificial Intelligence and Machine Learning student at Anurag University. Featuring CoverWise and BusinessBuddy, programming skills in Python and C, and AI-assisted development.",
   keywords: [
     "Adwaith Reddy Goguri",
     "Anurag University",
     "AI and ML Student",
     "CoverWise",
+    "BusinessBuddy",
     "Python",
     "C",
     "AI-Assisted Development",
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${PERSONAL_INFO.name} — Portfolio`,
     description:
-      "Second-year B.Tech AI & ML student at Anurag University. Creator of CoverWise.",
+      "Second-year B.Tech AI & ML student at Anurag University. Featuring CoverWise and BusinessBuddy.",
     type: "website",
     locale: "en_IN",
   },
@@ -62,3 +63,4 @@ export default function RootLayout({
     </html>
   );
 }
+
