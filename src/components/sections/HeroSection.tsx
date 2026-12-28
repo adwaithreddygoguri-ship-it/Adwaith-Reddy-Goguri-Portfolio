@@ -63,10 +63,10 @@ export function HeroSection() {
               </div>
               <div className="col-span-2 sm:col-span-1">
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
-                  Featured Project
+                  Featured Projects
                 </dt>
                 <dd className="mt-1 text-sm font-medium text-accent">
-                  CoverWise
+                  CoverWise + BusinessBuddy
                 </dd>
               </div>
             </dl>
@@ -77,7 +77,7 @@ export function HeroSection() {
                 href="#project"
                 className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-bg-primary transition-colors duration-150 hover:bg-accent-hover"
               >
-                <span>Explore CoverWise</span>
+                <span>Explore Projects</span>
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
@@ -156,7 +156,7 @@ export function HeroSection() {
                     href="#project"
                     className="shrink-0 font-mono text-[11px] text-accent transition-colors hover:text-accent-hover"
                   >
-                    Case study &darr;
+                    CoverWise case study &darr;
                   </a>
                 </div>
                 <div
