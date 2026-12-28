@@ -30,7 +30,7 @@ export function FeaturedProjectSection() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
               index="03"
-              label="Featured Project"
+              label="Featured Projects / 01"
               title={project.name}
               description={project.tagline}
             />
